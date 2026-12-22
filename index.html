@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тренажер: площа прямокутника і квадрата</title>
+<meta name="claude:search" content="Інтерактивний тренажер з математики для 5 класу на тему «Площа прямокутника і квадрата». Чотири теми по п’ять коротких завдань: клітинки й площа, площа чи периметр, одиниці площі, складена фігура. Вигляд як зошит у клітинку, після кожної відповіді є пояснення типової помилки, результат показано світлофором.">
+<style>
+:root{--bg:#f5f9ff;--card:#fff;--ink:#16245c;--mut:#566089;--line:#d3e2f6;--cell:#9fc4ff;--per:#ee7d1f;--ok:#17803f;--okbg:#e0f5e8;--bad:#b3342a;--badbg:#fde8e5;--acc:#2447d6;--hl:#ffe58a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1730;--card:#18224a;--ink:#e6ecff;--mut:#9fabd6;--line:#27356b;--cell:#3b64b8;--per:#ffa04d;--ok:#6fdc97;--okbg:#14382a;--bad:#ff958b;--badbg:#42201e;--acc:#8fb0ff;--hl:#6d5a12}}
+:root[data-theme="dark"]{--bg:#0f1730;--card:#18224a;--ink:#e6ecff;--mut:#9fabd6;--line:#27356b;--cell:#3b64b8;--per:#ffa04d;--ok:#6fdc97;--okbg:#14382a;--bad:#ff958b;--badbg:#42201e;--acc:#8fb0ff;--hl:#6d5a12}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.45rem;line-height:1.2;margin:4px 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:.95rem}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.tab{position:relative;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 2px 6px;font:inherit;font-size:.72rem;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px}
+.tab span{font-size:1.25rem}
+.tab i{position:absolute;top:-9px;right:-5px;font-style:normal;font-size:1rem}
+.tab.on{background:var(--hl);font-weight:700}
+.tab:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:14px;margin-bottom:12px}
+.intro{margin:0 0 10px;font-weight:600}
+.prog{color:var(--mut);font-size:.88rem;margin-bottom:6px}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 10px}
+svg{max-width:100%;height:auto;display:block;margin:6px 0 12px}
+svg text{fill:var(--ink);font:600 13px system-ui,sans-serif}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text]{font:inherit;font-size:1.2rem;width:8.5em;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.u{font-weight:700}
+button.go,button.opt,button.ghost{font:inherit;border-radius:10px;border:2px solid var(--ink);padding:10px 14px;cursor:pointer;background:var(--acc);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.go{color:#0f1730}}
+:root[data-theme="dark"] button.go{color:#0f1730}
+button.ghost{background:transparent;color:var(--ink);font-weight:600}
+button.opt{background:var(--card);color:var(--ink);flex:1 1 40%;font-size:1.05rem}
+button.opt.right{background:var(--okbg);border-color:var(--ok)}
+button.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+button:disabled{cursor:default}
+#hint{margin-top:8px;background:var(--hl);border-radius:8px;padding:0 10px}
+#hint:not(:empty){padding:8px 10px}
+.res{margin-top:12px;padding:10px 12px;border-radius:10px;border:2px solid}
+.res.ok{background:var(--okbg);border-color:var(--ok)}
+.res.no{background:var(--badbg);border-color:var(--bad)}
+.res p{margin:0 0 8px}
+details summary{cursor:pointer;font-weight:700}
+details label{display:block;margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.ex{font-size:.95rem;margin:4px 0 0}
+.big{font-size:1.15rem;font-weight:700}
+.foot{color:var(--mut);font-size:.88rem;text-align:center;margin-top:16px}
+@media (prefers-reduced-motion:no-preference){.res{animation:pop .18s ease-out}@keyframes pop{from{transform:scale(.97);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Тренажер: площа прямокутника і квадрата</h1>
+<p class="sub">Чотири теми, у кожній 5 завдань. Після кожної відповіді побачиш, у чому помилка.</p>
+<div class="tabs" id="tabs"></div>
+<div id="body"></div>
+<p class="foot">Світлофор на вкладках — твій результат. Зроби скріншот і надішли вчителю.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const two=(lo,hi)=>{let a=ri(lo,hi),b=ri(lo,hi);while(a==b)b=ri(lo,hi);return[a,b]};
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+
+function gridSVG(a,b){
+  const cs=Math.min(30,Math.floor(280/a)),w=a*cs,h=b*cs;
+  let s=`<svg viewBox="0 0 ${w+4} ${h+4}" width="${w+4}" height="${h+4}" role="img" aria-label="Прямокутник ${a} на ${b} клітинок"><rect x="2" y="2" width="${w}" height="${h}" fill="var(--cell)" stroke="var(--per)" stroke-width="3"/>`;
+  for(let i=1;i<a;i++)s+=`<line x1="${2+i*cs}" y1="2" x2="${2+i*cs}" y2="${h+2}" stroke="var(--card)" stroke-width="1.5"/>`;
+  for(let j=1;j<b;j++)s+=`<line x1="2" y1="${2+j*cs}" x2="${w+2}" y2="${2+j*cs}" stroke="var(--card)" stroke-width="1.5"/>`;
+  return s+"</svg>";
+}
+function cutSVG(W,H,s){
+  const k=Math.min(28,Math.floor(250/W)),p=40,y=6,w=W*k,h=H*k,c=s*k;
+  return `<svg viewBox="0 0 ${w+p+8} ${h+y+26}" width="${w+p+8}" height="${h+y+26}" role="img" aria-label="Прямокутник ${W} на ${H} см із вирізаним квадратом ${s} на ${s} см у куті"><polygon points="${p},${y} ${p+w-c},${y} ${p+w-c},${y+c} ${p+w},${y+c} ${p+w},${y+h} ${p},${y+h}" fill="var(--cell)" stroke="var(--per)" stroke-width="2.5"/><rect x="${p+w-c}" y="${y}" width="${c}" height="${c}" fill="none" stroke="var(--mut)" stroke-dasharray="4 3"/><text x="${p+w/2}" y="${y+h+18}" text-anchor="middle">${W} см</text><text x="${p-5}" y="${y+h/2+4}" text-anchor="end">${H} см</text><text x="${p+w-c/2}" y="${y+c/2+4}" text-anchor="middle">${s}</text></svg>`;
+}
+
+function genA(){
+  const t=ri(0,3);
+  if(t==0||t==1){
+    const[a,b]=two(3,8);
+    if(t==0)return{q:`Прямокутник складається з ${b} рядів по ${a} квадратиків зі стороною 1 см. Яка його площа?`,svg:gridSVG(a,b),a:a*b,u:"см²",h:"Скільки квадратиків в одному ряду? Скільки таких рядів?",
+      fb:v=>v==2*(a+b)?"Це периметр — довжина краю. Площа — це квадратики всередині.":v==a+b?`Ти додав числа. Рядів ${b}, у кожному по ${a} квадратиків, тому множимо.`:""};
+    return{q:"Яка довжина краю цього прямокутника (його периметр)?",svg:gridSVG(a,b),a:2*(a+b),u:"см",h:"Обійди всі чотири сторони.",
+      fb:v=>v==a*b?"Це площа (квадратики всередині). Периметр — сума всіх чотирьох сторін.":v==a+b?"Це лише дві сторони. Сторін чотири, тож суму подвоюємо.":""};
+  }
+  if(t==2){const s=ri(3,9);return{q:`Сторона квадрата ${s} см. Яка його площа?`,a:s*s,u:"см²",h:"Площа квадрата — сторона, помножена на саму себе.",
+    fb:v=>v==4*s?`Це периметр. Площа квадрата: ${s} · ${s}.`:v==2*s?`Ти помножив сторону на 2. Треба сторону помножити на саму себе: ${s} · ${s}.`:""}}
+  const[a,b]=two(3,12);
+  return{q:`Сторони прямокутника ${a} см і ${b} см. Знайди його площу.`,a:a*b,u:"см²",h:"Площа прямокутника = довжина · ширина.",
+    fb:v=>v==2*(a+b)?"Це периметр. Площа — це добуток сторін.":v==a+b?"Ти додав сторони. Для площі їх множимо.":""};
+}
+const SIT=[["Скільки плитки купити, щоб викласти підлогу","S"],["Скільки плінтуса прибити вздовж стін","P"],["Скільки сітки потрібно для огорожі клумби","P"],["Скільки фарби піде, щоб пофарбувати стіну","S"],["Скільки тасьми пришити по краю скатертини","P"],["Скільки килимового покриття застелити на підлогу","S"],["Скільки землі засіяти газоном","S"],["Скільки дерева на рамку для картини","P"],["Скільки гірлянди повісити по краю вікна","P"],["Скільки шпалер обклеїти на стіну","S"]];
+function genB(s){
+  if(!s.pool||!s.pool.length)s.pool=shuf(SIT);
+  const[tx,k]=s.pool.pop();
+  return{q:`«${tx}» — що тут знаходимо?`,opts:["Площу","Периметр"],a:k=="S"?"Площу":"Периметр",h:"Покрити поверхню — площа. Обійти край — периметр.",
+    fb:()=>k=="S"?"Тут покривають поверхню. Це площа, вона вимірюється у квадратних одиницях (см², м²).":"Тут рахують довжину краю. Це периметр, він вимірюється у звичайних одиницях (см, м)."};
+}
+function genC(){
+  const t=ri(0,2);
+  if(t==0){const n=ri(2,9);return{q:`Скільки квадратних сантиметрів у ${n} дм²?`,a:n*100,u:"см²",h:"Квадрат 10 см × 10 см — це 1 дм². Скільки в ньому см²?",
+    fb:v=>v==n*10?"Так переводять довжину (1 дм = 10 см). А 1 дм² — квадрат 10 см × 10 см, у ньому 100 см².":""}}
+  if(t==1){const a=ri(2,5),b=pick([2,3,4,5,6,8]);return{q:`Сторони прямокутника ${a} дм і ${b} см. Знайди площу в см².`,a:a*10*b,u:"см²",h:`Спершу переведи ${a} дм у сантиметри, потім множ.`,
+    fb:v=>v==a*b?`Спершу треба узгодити одиниці: ${a} дм = ${a*10} см. Потім ${a*10} · ${b}.`:v==2*(10*a+b)?"Це периметр. Площа — добуток сторін.":""}}
+  const n=ri(2,9);return{q:`Скільки квадратних дециметрів у ${n*100} см²?`,a:n,u:"дм²",h:"1 дм² = 100 см². Скільки разів по 100 міститься в цьому числі?",
+    fb:v=>v==n*10?"Так переводять довжину. Площу переводимо через 100: 1 дм² = 100 см².":""};
+}
+function genD(){
+  const W=ri(6,10),H=ri(4,7),s=ri(2,3);
+  return{q:`Від прямокутного аркуша ${W} см × ${H} см відрізали в кутку квадрат зі стороною ${s} см. Яка площа решти?`,svg:cutSVG(W,H,s),a:W*H-s*s,u:"см²",h:"Площа решти = площа всього аркуша − площа вирізаного квадрата.",
+    fb:v=>v==W*H?"Ти не врахував виріз. Від площі аркуша віднімаємо площу вирізаного квадрата.":v==W*H-s?`Віднімаємо площу вирізу, а не його сторону: ${s} · ${s} = ${s*s}.`:v==W*H+s*s?"Виріз прибрали, тому площа стала меншою. Треба віднімати.":""};
+}
+const mods=[
+ {ic:"🟦",nm:"Клітинки",intro:"Площа — це квадратики всередині. Периметр — довжина краю.",gen:genA,ex:true},
+ {ic:"⚖️",nm:"Площа чи периметр",intro:"Покривати поверхню чи обходити край? Обери, що потрібно знайти.",gen:genB},
+ {ic:"📏",nm:"Одиниці",intro:"Перед обчисленням усі сторони мають бути в однакових одиницях. 1 дм² = 100 см².",gen:genC},
+ {ic:"✂️",nm:"Складена фігура",intro:"Із великого прямокутника віднімаємо площу вирізаної частини.",gen:genD}
+];
+let cur=0;
+const st=mods.map(()=>({n:0,ok:0,t:null,ans:false,pool:null,done:false}));
+
+function tabs(){
+  $("#tabs").innerHTML=mods.map((m,i)=>{const s=st[i],mk=s.done?(s.ok>=4?"🟢":s.ok>=3?"🟡":"🔴"):"";
+    return `<button class="tab${i==cur?" on":""}" onclick="go(${i})"><span>${m.ic}</span>${m.nm}<i>${mk}</i></button>`}).join("");
+}
+function go(i){cur=i;render()}
+function exHTML(){
+  return `<details class="card" open><summary>🔍 Дослідь: змінюй сторони</summary><label>Довжина: <b id="va">5</b> см<input type="range" id="ra" min="1" max="10" value="5"></label><label>Ширина: <b id="vb">3</b> см<input type="range" id="rb" min="1" max="10" value="3"></label><div id="exv"></div><p class="ex" id="ext"></p></details>`;
+}
+function drawEx(){
+  const a=+$("#ra").value,b=+$("#rb").value;
+  $("#va").textContent=a;$("#vb").textContent=b;
+  $("#exv").innerHTML=gridSVG(a,b);
+  $("#ext").innerHTML=`<span class="big">Площа:</span> ${a} · ${b} = <b>${a*b} см²</b> (синє, квадратики всередині)<br><span class="big">Периметр:</span> 2 · (${a} + ${b}) = <b>${2*(a+b)} см</b> (помаранчевий край)`;
+}
+function render(){
+  tabs();
+  const m=mods[cur],s=st[cur];
+  let h=`<p class="intro">${m.intro}</p>`;
+  if(m.ex)h+=exHTML();
+  if(s.n>=5){
+    s.done=true;tabs();
+    const msg=s.ok>=4?"🟢 Тема засвоєна! Можна йти далі.":s.ok==3?"🟡 Майже. Прочитай пояснення помилок і спробуй ще раз.":"🔴 Ще потрібне тренування. Користуйся підказками й спробуй знову.";
+    h+=`<div class="card"><p class="q">Результат: ${s.ok} з 5</p><p>${msg}</p><div class="row"><button class="go" onclick="reset(${cur})">Ще раз</button>${cur<mods.length-1?`<button class="ghost" onclick="go(${cur+1})">Наступна тема</button>`:""}</div></div>`;
+  }else{
+    if(!s.t)s.t=m.gen(s);
+    const t=s.t;
+    h+=`<div class="card"><div class="prog">Завдання ${s.n+1} з 5 · правильно: ${s.ok}</div><p class="q">${t.q}</p>${t.svg||""}`;
+    if(t.opts)h+=`<div class="row" id="in">${t.opts.map(o=>`<button class="opt" data-v="${o}" onclick="chk(this.dataset.v)">${o}</button>`).join("")}</div>`;
+    else h+=`<div class="row" id="in"><input type="text" id="val" inputmode="decimal" autocomplete="off" placeholder="Відповідь" aria-label="Твоя відповідь" onkeydown="if(event.key==='Enter')chk(this.value)"><span class="u">${t.u||""}</span><button class="go" onclick="chk($('#val').value)">Перевірити</button></div>`;
+    h+=`<div style="margin-top:10px"><button class="ghost" id="hb" onclick="hint()">💡 Підказка</button></div><div id="hint" role="status"></div><div id="res" aria-live="polite"></div></div>`;
+  }
+  $("#body").innerHTML=h;
+  if(m.ex){$("#ra").oninput=drawEx;$("#rb").oninput=drawEx;drawEx()}
+  const v=$("#val");if(v&&!s.ans)v.focus({preventScroll:true});
+}
+function hint(){$("#hint").textContent=st[cur].t.h}
+function chk(raw){
+  const s=st[cur],t=s.t;
+  if(s.ans||raw===""||raw==null)return;
+  let v=t.opts?raw:parseFloat(String(raw).replace(",","."));
+  if(!t.opts&&isNaN(v))return;
+  const ok=v===t.a;
+  s.ans=true;s.n++;if(ok)s.ok++;
+  document.querySelectorAll("#in button,#in input,#hb").forEach(e=>e.disabled=true);
+  if(t.opts)document.querySelectorAll("#in .opt").forEach(b=>{if(b.dataset.v===t.a)b.classList.add("right");else if(b.dataset.v===v)b.classList.add("wrong")});
+  const f=!ok&&t.fb?t.fb(v):"";
+  $("#res").innerHTML=ok?`<div class="res ok"><p><b>✅ Правильно!</b></p><button class="go" onclick="nxt()">Далі</button></div>`
+   :`<div class="res no"><p><b>❌ Не зовсім.</b> ${f}</p><p>Правильна відповідь: <b>${t.a}${t.u?" "+t.u:""}</b></p><button class="go" onclick="nxt()">Далі</button></div>`;
+}
+function nxt(){const s=st[cur];s.t=null;s.ans=false;render();window.scrollTo({top:0})}
+function reset(i){Object.assign(st[i],{n:0,ok:0,t:null,ans:false,pool:null,done:false});render()}
+render();
+</script>
+</body>
+</html>
